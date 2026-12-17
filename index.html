@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебная база и пошаговая инструкция по практической работе ViPNet.">
+  <meta name="theme-color" content="#101827">
+  <title>ViPNet — экзаменационная база</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="На главную"><span class="brand-mark">V</span><span>ViPNet<span class="brand-sub">ЭКЗАМЕНАЦИОННАЯ БАЗА</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav id="mainNav">
+      <a href="#guide">Инструкция</a><a href="#addressing">IP-адреса</a><a href="#topology">Топология</a><a href="#check">Проверка</a><a href="#videos">Видео</a><a href="#source">Материалы</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ПРАКТИЧЕСКАЯ РАБОТА · 30 СТРАНИЦ ИСХОДНОЙ МЕТОДИЧКИ</p>
+        <h1>Настройка защищённой сети <span>ViPNet</span></h1>
+        <p class="hero-lead">Пошаговый порядок выполнения экзаменационной работы: от виртуальных машин и IP-адресов до отправки письма между клиентами.</p>
+        <div class="hero-actions"><a class="button primary" href="#guide">Начать выполнение</a><a class="button secondary" href="#quick">Открыть шпаргалку</a></div>
+        <div class="hero-meta"><span>● Работает офлайн</span><span>● Поиск по всей базе</span><span>● Адаптация под телефон</span></div>
+      </div>
+      <aside class="hero-card">
+        <div class="card-label">ЦЕЛЬ ЭКЗАМЕНА</div>
+        <div class="big-number">2</div><div class="big-caption">координатора</div>
+        <div class="mini-stats"><div><b>3</b><span>клиентских/серверных узла</span></div><div><b>6</b><span>виртуальных машин</span></div></div>
+        <div class="progress-track"><span style="width:100%"></span></div>
+        <small>Финальная проверка — письмо между Net1-Client и Net2-Client.</small>
+      </aside>
+    </section>
+
+    <section class="search-panel" aria-label="Поиск по базе">
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Найти: IP-адрес, SQL, координатор, ключи..." autocomplete="off"><kbd>Поиск</kbd></div>
+      <div id="searchResults" class="search-results" hidden></div>
+      <p class="search-hint">Ищет по этапам, настройкам, терминам и кратким ответам.</p>
+    </section>
+
+    <section class="section" id="quick">
+      <div class="section-heading"><div><p class="eyebrow">БЫСТРЫЙ ДОСТУП</p><h2>Главное перед началом</h2></div><span class="section-note">Сохраните эту страницу в закладки</span></div>
+      <div class="quick-grid">
+        <a class="quick-card" href="#addressing"><span class="quick-icon">⌖</span><b>IP-адреса</b><small>Все адреса, маски и шлюзы</small></a>
+        <a class="quick-card" href="#topology"><span class="quick-icon">◇</span><b>Схема сети</b><small>LAN1, LAN2, LAN3 и связи</small></a>
+        <a class="quick-card" href="#guide"><span class="quick-icon">☷</span><b>Порядок работы</b><small>15 этапов по методичке</small></a>
+        <a class="quick-card" href="#check"><span class="quick-icon">✓</span><b>Проверка</b><small>Как подтвердить результат</small></a>
+      </div>
+    </section>
+
+    <section class="section" id="addressing">
+      <div class="section-heading"><div><p class="eyebrow">СЕТЕВЫЕ ПАРАМЕТРЫ</p><h2>IP-адреса и шлюзы</h2></div><button class="text-button" data-copy-table="ipTable">Копировать таблицу</button></div>
+      <div class="table-wrap">
+        <table id="ipTable"><thead><tr><th>Узел / интерфейс</th><th>IP-адрес</th><th>Шлюз</th><th>Примечание</th></tr></thead><tbody>
+          <tr><td>Base</td><td><code>192.168.10.1</code></td><td>—</td><td>SQL Server и клиент ЦУС</td></tr>
+          <tr><td>Admin</td><td><code>192.168.10.2</code></td><td><code>192.168.10.1</code></td><td>УКЦ и сервер ЦУС</td></tr>
+          <tr><td>Net1-Client</td><td><code>192.168.10.3</code></td><td><code>192.168.10.1</code></td><td>Первый клиент</td></tr>
+          <tr><td>Net2-Client</td><td><code>192.168.20.1</code></td><td><code>192.168.1.2</code></td><td>Второй клиент</td></tr>
+          <tr><td>Coordinator1 · eth0</td><td><code>192.168.10.4</code></td><td>—</td><td>Сегмент LAN1</td></tr>
+          <tr><td>Coordinator1 · eth1</td><td><code>192.168.1.1</code></td><td><code>192.168.1.2</code></td><td>Сегмент LAN2</td></tr>
+          <tr><td>Coordinator2 · eth0</td><td><code>192.168.1.2</code></td><td>—</td><td>Сегмент LAN2</td></tr>
+          <tr><td>Coordinator2 · eth1</td><td><code>192.168.20.2</code></td><td><code>192.168.1.1</code></td><td>Сегмент LAN3</td></tr>
+        </tbody></table>
+      </div>
+      <p class="callout warning"><b>Обрати внимание.</b> В начале документа приведены адреса координаторов 192.168.1.1 и 192.168.1.2. На странице 27 отдельно указаны все интерфейсы координаторов. Для их настройки используй именно таблицу интерфейсов выше.</p>
+    </section>
+
+    <section class="section" id="topology">
+      <div class="section-heading"><div><p class="eyebrow">СХЕМА СОЕДИНЕНИЙ</p><h2>Три LAN-сегмента</h2></div></div>
+      <div class="topology">
+        <div class="lan"><b>LAN1</b><span>Base</span><span>Admin</span><span>Net1-Client</span><span>Coordinator1 · eth0</span></div>
+        <div class="lan bridge"><b>LAN2</b><span>Coordinator1 · eth1</span><span>Coordinator2 · eth0</span></div>
+        <div class="lan"><b>LAN3</b><span>Coordinator2 · eth1</span><span>Net2-Client</span></div>
+      </div>
+      <div class="note-grid"><div><b>Coordinator1</b><p>Два адаптера: LAN1 и LAN2.</p></div><div><b>Coordinator2</b><p>Два адаптера: LAN2 и LAN3.</p></div></div>
+      <p class="muted">Схема воспроизводит распределение LAN-сегментов из страницы 2 и настройки координаторов со страницы 21 исходного документа.</p>
+    </section>
+
+    <section class="section" id="guide">
+      <div class="section-heading"><div><p class="eyebrow">ПОШАГОВОЕ ВЫПОЛНЕНИЕ</p><h2>Инструкция по этапам</h2></div><span class="section-note">Нажмите на этап, чтобы раскрыть детали</span></div>
+      <div id="guideList" class="guide-list"></div>
+    </section>
+
+    <section class="section" id="check">
+      <div class="section-heading"><div><p class="eyebrow">ФИНИШНАЯ ПРОВЕРКА</p><h2>Контрольный список</h2></div><span id="checkCount" class="counter">0 из 9</span></div>
+      <div class="checklist" id="checklist"></div>
+      <div class="callout success"><b>Критерий результата:</b> письмо, отправленное с одного клиента, отображается во входящей деловой почте второго клиента.</div>
+    </section>
+
+
+    <section class="section" id="videos">
+      <div class="section-heading">
+        <div><p class="eyebrow">ВИДЕОМАТЕРИАЛЫ</p><h2>Видео для подготовки</h2></div>
+        <span class="section-note">Видео встроены в сайт — их можно смотреть прямо здесь</span>
+      </div>
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/videos/video-1.mp4" type="video/mp4">
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3>Видеоматериал 1</h3>
+            <p>Продолжительность: 8:06. Видеофайл из предоставленных материалов.</p>
+            <a href="assets/videos/video-1.mp4" download>Скачать видео</a>
+          </div>
+        </article>
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/videos/video-2.mp4" type="video/mp4">
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3>Видеоматериал 2</h3>
+            <p>Продолжительность: 8:42. Видеофайл из предоставленных материалов.</p>
+            <a href="assets/videos/video-2.mp4" download>Скачать видео</a>
+          </div>
+        </article>
+      </div>
+      <p class="muted">Для воспроизведения видео на опубликованном сайте может потребоваться интернет-соединение и полная загрузка соответствующего видеофайла.</p>
+    </section>
+
+    <section class="section" id="source">
+      <div class="section-heading"><div><p class="eyebrow">ИСТОЧНИКИ</p><h2>Исходные материалы</h2></div></div>
+      <div class="source-card"><div class="source-icon">DOCX</div><div><b>ДЭ(2).docx</b><p>Исходная практическая работа, 30 страниц. Её скриншоты добавлены непосредственно к соответствующим этапам инструкции; оригинальный DOCX также доступен отдельно.</p><a href="materials/ДЭ(2).docx" id="sourceDocLink">Открыть оригинальный документ ↗</a></div></div>
+      <p class="muted">Содержание сайта составлено по предоставленной методичке. Если в документе параметр не указан или неоднозначен, это отдельно отмечается, а не заменяется догадкой.</p>
+    </section>
+
+    <footer><span>ViPNet · Учебная база</span><span>Статическая версия · GitHub Pages · Офлайн</span><a href="#">Наверх ↑</a></footer>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
